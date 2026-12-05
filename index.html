@@ -77,6 +77,30 @@ fetch("news.json")
 </div>
 
 <div class="box">
+  <h2>住民一覧</h2>
+  <ul id="citizens"></ul>
+<script>
+fetch("citizens.json")
+  .then(res => res.json())
+  .then(citizens => {
+
+    const list = document.getElementById("citizens");
+
+    citizens.forEach(citizen => {
+
+      const li = document.createElement("li");
+
+      li.textContent =
+        `${citizen.name} (${citizen.age}) - ${citizen.job} [${citizen.location}]`;
+
+      list.appendChild(li);
+
+    });
+  });
+</script>
+</div>
+    
+<div class="box">
 <h2>歴史</h2>
 
 <ul>
