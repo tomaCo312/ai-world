@@ -48,13 +48,21 @@ h1{
 <div class="box">
 <h2>最新ニュース</h2>
 
-<ul class="news">
-<li>12:03 ロイドが狼を討伐</li>
-<li>12:17 北村で結婚</li>
-<li>12:42 鍛冶屋完成</li>
-<li>13:01 冒険者ミナ登録</li>
-<li>13:20 熊出現</li>
-</ul>
+<ul id="news"></ul>
+
+<script>
+fetch("news.json")
+  .then(res => res.json())
+  .then(data => {
+    const news = document.getElementById("news");
+
+    data.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.time} ${item.text}`;
+      news.appendChild(li);
+    });
+  });
+</script>
 </div>
 
 <div class="box">
