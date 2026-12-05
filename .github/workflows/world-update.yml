@@ -1,0 +1,30 @@
+name: Update World
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: node update-world.js
+
+      - run: |
+          git config user.name "World Engine"
+          git config user.email "action@github.com"
+
+          git add .
+
+          git diff --staged --quiet || git commit -m "World update"
+
+          git push
