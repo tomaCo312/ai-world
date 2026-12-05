@@ -1,8 +1,8 @@
 {
   "year": 73,
+  "day": 3,
   "population": 1000,
   "adventurers": 21,
   "villages": 4,
-  "towns": 1,
-  "day": 3
+  "towns": 1
 }
