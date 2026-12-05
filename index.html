@@ -101,13 +101,28 @@ fetch("citizens.json")
 </div>
     
 <div class="box">
-<h2>歴史</h2>
+  <h2>歴史</h2>
+  <ul id="history"></ul>
+<script>
+fetch("history.json")
+  .then(res => res.json())
+  .then(history => {
 
-<ul>
-<li>50年前 王国建国</li>
-<li>24年前 大飢饉</li>
-<li>8年前 龍災発生</li>
-</ul>
+    const list = document.getElementById("history");
+
+    history.forEach(event => {
+
+      const li = document.createElement("li");
+
+      li.textContent =
+        `${event.year}年 - ${event.text}`;
+
+      list.appendChild(li);
+
+    });
+
+  });
+</script>
 </div>
 
 </body>
