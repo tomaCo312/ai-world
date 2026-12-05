@@ -108,6 +108,8 @@ fetch("history.json")
   .then(res => res.json())
   .then(history => {
 
+    history.sort((a, b) => b.year - a.year);
+
     const list = document.getElementById("history");
 
     history.forEach(event => {
