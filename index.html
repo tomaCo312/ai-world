@@ -35,14 +35,25 @@ h1{
 <div class="box">
 <h1>🌍 AI世界観察所</h1>
 
-<p>世界暦 73年</p>
+<div id="world-info">
+  読み込み中...
+</div>
+<script>
+fetch("world.json")
+  .then(res => res.json())
+  .then(world => {
+    document.getElementById("world-info").innerHTML = `
+      <p>世界暦 ${world.year}年</p>
 
-<p>
-人口：1000人<br>
-冒険者：20人<br>
-町：1<br>
-村：4
-</p>
+      <p>
+      人口：${world.population}人<br>
+      冒険者：${world.adventurers}人<br>
+      町：${world.towns}<br>
+      村：${world.villages}
+      </p>
+    `;
+  });
+</script>
 </div>
 
 <div class="box">
