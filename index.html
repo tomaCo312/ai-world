@@ -43,7 +43,7 @@ fetch("world.json")
   .then(res => res.json())
   .then(world => {
     document.getElementById("world-info").innerHTML = `
-      <p>世界暦 ${world.year}年</p>
+      <p>世界暦 ${world.year}年 ${world.day}日</p>
 
       <p>
       人口：${world.population}人<br>
@@ -65,13 +65,20 @@ fetch("world.json")
 fetch("news.json")
   .then(res => res.json())
   .then(data => {
+
     const news = document.getElementById("news");
 
     data.forEach(item => {
+
       const li = document.createElement("li");
-      li.textContent = `${item.time} ${item.text}`;
+
+      li.textContent =
+        `世界暦${item.year}年${item.day}日 - ${item.text}`;
+
       news.appendChild(li);
+
     });
+
   });
 </script>
 </div>
