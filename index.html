@@ -108,31 +108,49 @@ fetch("citizens.json")
 </div>
     
 <div class="box">
-  <h2>歴史</h2>
-  <ul id="history"></ul>
+
+<h2>歴史</h2>
+
+<ul id="history"></ul>
+
+</div>
+
 <script>
-fetch("history.json")
-  .then(res => res.json())
-  .then(history => {
 
-    history.sort((a, b) => b.year - a.year);
+Promise.all([
+  fetch("world.json").then(res => res.json()),
+  fetch("history.json").then(res => res.json())
+])
+.then(([world, history]) => {
 
-    const list = document.getElementById("history");
+  const historyList = document.getElementById("history");
 
-    history.forEach(event => {
+  const currentDate = new Date(world.date);
 
-      const li = document.createElement("li");
+  const sorted = history
+    .map(item => ({
+      ...item,
+      distance: Math.abs(
+        currentDate - new Date(item.date)
+      )
+    }))
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, 5);
 
-      li.textContent =
-        `${event.year}年 - ${event.text}`;
+  sorted.forEach(item => {
 
-      list.appendChild(li);
+    const li = document.createElement("li");
 
-    });
+    li.textContent =
+      `${item.date} - ${item.title}`;
+
+    historyList.appendChild(li);
 
   });
+
+});
+
 </script>
-</div>
 
 </body>
 </html>
